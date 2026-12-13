@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <atomic>
@@ -12,6 +13,7 @@
 #include "fh2_init.h"
 #include "fh2_touch_bridge.h"
 #include "game_settings.h"
+#include "../renderer_options.h"
 
 #include <SDL3/SDL_hints.h>
 #include <SDL3/SDL_main.h>
@@ -22,7 +24,9 @@ namespace {
 
 class HorizonApp final : public rex::app::TitleApp {
  public:
-  HorizonApp() : TitleApp("fh2", kPPCImageConfig) {}
+  HorizonApp() : TitleApp("fh2", kPPCImageConfig) {
+    fh2::ConfigureShaders(background_shaders::Enabled(fh2::kBackgroundByDefault));
+  }
 };
 
 // The direct Metal driver when the app bundles it, otherwise Vulkan on MoltenVK. Setting

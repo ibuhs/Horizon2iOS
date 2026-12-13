@@ -212,6 +212,8 @@ Buttons give haptic feedback. Connecting a physical gamepad hides the touch cont
 | RAM | The app's memory footprint |
 | HEAT | iOS [thermal state](https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum): Normal, Warm, Hot or Critical |
 
+**Background shader compilation.** On, the default, new shaders compile in the background while the game plays; some draws still wait, and effects can briefly be missing or look wrong. Turning this switch off in the settings panel compiles each new shader before its first draw instead, which pauses that frame but draws it correctly. It takes effect after the game is fully closed and opened again.
+
 ## Performance
 
 Measured on an iPhone Duo from the driver's log, which reports every 300 frames.
